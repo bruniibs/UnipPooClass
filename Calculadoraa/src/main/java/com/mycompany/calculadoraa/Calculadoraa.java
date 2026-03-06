@@ -4,20 +4,26 @@
 
 package com.mycompany.calculadoraa;
 
-import com.mycompany.calculadoraa.apresentacao.frmPrincipal;
+import com.mycompany.calculadoraa.modelo.*;
 
-/**
- *
- * @author boo
- */
 public class Calculadoraa {
 
     public static void main(String[] args)
     {
-        Calculos calculos = new Calculos();
+        String mensagem = "";
+        Controle controle = new Controle();
         
-        Double resposta = calculos.calcular(4.0, 8.1, "+");
+        System.out.println(controle.executar("5", "6", "+"));
         
-        System.out.println(resposta);
+        
+//        Validacao validacao = new Validacao();
+//        sting resposta = validacao.validar("5", "9", "+");
+//        
+//        
+//        Calculos calculos = new Calculos();
+//        
+//        Double resposta = calculos.calcular(4.0, 8.1, "+");
+//        
+//        System.out.println(resposta);
     }
 }
