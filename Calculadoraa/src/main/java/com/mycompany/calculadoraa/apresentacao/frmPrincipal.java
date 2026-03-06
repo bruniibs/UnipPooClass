@@ -118,7 +118,8 @@ public class frmPrincipal extends javax.swing.JDialog
         // TODO add your handling code here:
     }//GEN-LAST:event_txfSegundoNumeroActionPerformed
 
-    private void btnSomarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSomarActionPerformed
+    private void calcular(String op)
+    {
         Double n1 = 0.0;
         Double n2 = 0.0;
         Double resultado = 0.0;
@@ -127,76 +128,42 @@ public class frmPrincipal extends javax.swing.JDialog
         {
             n1 = Double.valueOf(txfPrimeiroNumero.getText().replace(",", "."));
             n2 = Double.valueOf(txfSegundoNumero.getText().replace(",", "."));
-            resultado = n1 + n2;
-            lblResultado.setText(resultado.toString());
+            
+            if (op == "+") resultado = n1 + n2;
+            if (op == "-") resultado = n1 - n2;
+            if (op == "*") resultado = n1 * n2;
+            if (op == "/") {
+                
+                if (n2 == 0) {
+                    lblResultado.setText("Divisão por zero");
+                    return;
+                }
+                else {
+                 resultado = n1 / n2;  
+                }
+            }
+             lblResultado.setText(resultado.toString());   
         }
         catch(Exception e)
         {
-            lblResultado.setText("Digite numeros validos!");
+             lblResultado.setText("Digite números válidos!");   
         }
+    }
+    
+    private void btnSomarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSomarActionPerformed
+     calcular ("+");
     }//GEN-LAST:event_btnSomarActionPerformed
 
     private void btnSubtrairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubtrairActionPerformed
-        Double n1 = 0.0;
-        Double n2 = 0.0;
-        Double resultado = 0.0;
-        
-        try
-        {
-            n1 = Double.valueOf(txfPrimeiroNumero.getText().replace(",", "."));
-            n2 = Double.valueOf(txfSegundoNumero.getText().replace(",", "."));
-            resultado = n1 - n2;
-            lblResultado.setText(resultado.toString());
-        }
-        catch(Exception e)
-        {
-            lblResultado.setText("Digite numeros validos");
-        }
+        calcular ("-");
     }//GEN-LAST:event_btnSubtrairActionPerformed
 
     private void btnDividirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDividirActionPerformed
-        Double n1 = 0.0;
-        Double n2 = 0.0;
-        Double resultado = 0.0;
-        
-        try
-        {
-            n1 = Double.valueOf(txfPrimeiroNumero.getText().replace(",", "."));
-            n2 = Double.valueOf(txfSegundoNumero.getText().replace(",", "."));
-            
-            if(n2 == 0.0)
-                lblResultado.setText("Divisão por zero");
-            
-            else
-            {
-             resultado = n1 / n2;
-             lblResultado.setText(resultado.toString());       
-            }
-        }
-        catch(Exception e)
-        {
-            lblResultado.setText("Digite numeros validos");
-        }
+       calcular("/");
     }//GEN-LAST:event_btnDividirActionPerformed
 
-    
-    
     private void btnMultiplicacaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMultiplicacaoActionPerformed
-        Double n1 = 0.0;
-        Double n2 = 0.0;
-        Double resultado = 0.0;
-        
-        try
-        {
-            n1 = Double.valueOf(txfPrimeiroNumero.getText().replace(",", "."));
-            n2 = Double.valueOf(txfSegundoNumero.getText().replace(",", "."));
-            resultado = n1 * n2;
-            lblResultado.setText(resultado.toString());
-        }
-        catch(Exception e)
-        {
-            lblResultado.setText("Digite numeros validos");
-        }
+       calcular("*");
     }//GEN-LAST:event_btnMultiplicacaoActionPerformed
 
     /**

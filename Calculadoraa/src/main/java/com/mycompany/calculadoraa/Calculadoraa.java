@@ -12,8 +12,12 @@ import com.mycompany.calculadoraa.apresentacao.frmPrincipal;
  */
 public class Calculadoraa {
 
-    public static void main(String[] args) {
-        frmPrincipal frmP = new frmPrincipal(null, true);
-        frmP.setVisible(true);
+    public static void main(String[] args)
+    {
+        Calculos calculos = new Calculos();
+        
+        Double resposta = calculos.calcular(4.0, 8.1, "+");
+        
+        System.out.println(resposta);
     }
 }
